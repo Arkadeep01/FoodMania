@@ -1,0 +1,6 @@
+{
+  "name": "Tasty Foods — Artisan Kitchen & Bistro",
+  "description": "Artisan farm-to-table restaurant ordering, live table booking, dine-in table service, order tracking, and staff POS register.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
