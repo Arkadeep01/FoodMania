@@ -78,7 +78,7 @@ export const Footer: React.FC = () => {
                   to="/table/7"
                   className="text-warm-stone-muted hover:text-primary transition-colors"
                 >
-                  Table 7 Dine-In
+                  table Dine-In
                 </Link>
               </li>
               <li>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { MenuItem } from '../types';
+import { formatINR } from '../../services/tastyService';
 import { DishImage } from './DishImage';
 
 interface DishCardProps {
@@ -24,8 +25,9 @@ export const DishCard: React.FC<DishCardProps> = ({
     <article className="group bg-charcoal-surface border border-warm-border rounded-2xl overflow-hidden shadow-editorial-card hover:shadow-editorial-card-hover hover:border-warm-stone-muted/25 transition-all duration-200 flex flex-col">
       <Link
         to={`/menu/${item.id}`}
-        className={`relative block overflow-hidden bg-espresso-canvas ${isHome ? 'aspect-[16/11]' : 'aspect-[4/3]'
-          }`}
+        className={`relative block overflow-hidden bg-espresso-canvas ${
+          isHome ? 'aspect-[16/11]' : 'aspect-[4/3]'
+        }`}
       >
         <DishImage
           src={item.image}
@@ -67,7 +69,7 @@ export const DishCard: React.FC<DishCardProps> = ({
 
         <div className="flex items-center justify-between pt-2 border-t border-warm-border/60">
           <span className="text-lg font-bold text-warm-off-white tabular-nums">
-            ${item.price.toFixed(2)}
+            {formatINR(item.price)}
           </span>
           {qty === 0 ? (
             <button

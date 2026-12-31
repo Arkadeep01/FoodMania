@@ -16,7 +16,7 @@ import {
   INITIAL_TRACKED_ORDER,
   MENU_ITEMS,
 } from '../../../scripts/TastyData';
-import type{
+import type {
   CartItem,
   DineInOrderItem,
   FulfillmentMode,
@@ -163,7 +163,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const [heldTickets, setHeldTickets] = useState<HeldTicket[]>(INITIAL_HELD_TICKETS);
   const [activeTableLabel, setActiveTableLabel] = useState('Table 07');
-  const [settledTotalToday, setSettledTotalToday] = useState(1482.5);
+  const [settledTotalToday, setSettledTotalToday] = useState(59300);
   const [settledOrdersCount, setSettledOrdersCount] = useState(28);
 
   const [kdsTickets, setKdsTickets] = useState<KdsTicket[]>(INITIAL_KDS_TICKETS);
@@ -271,12 +271,12 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         nextStage === 1
           ? 28
           : nextStage === 2
-          ? 24
-          : nextStage === 3
-          ? 18
-          : nextStage === 4
-          ? 8
-          : 0;
+            ? 24
+            : nextStage === 3
+              ? 18
+              : nextStage === 4
+                ? 8
+                : 0;
       const updated = { ...prev, stage: nextStage, etaMinutes: nextEta };
       setOrdersById((map) => ({ ...map, [updated.id]: updated }));
       return updated;
@@ -303,7 +303,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           name: item.name,
           spec: note.trim()
             ? `${item.shortSpec ?? 'Kitchen spec'} · ${note.trim()}`
-            : item.shortSpec ?? 'Table 7 fresh fire',
+            : item.shortSpec ?? 'table fresh fire',
           price: item.price,
           qty,
           status: 'preparing',
@@ -313,7 +313,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         }));
         return [...prev, ...additions];
       });
-      showToast(`Fired ${newItems.length} item${newItems.length > 1 ? 's' : ''} to the kitchen for Table 7!`);
+      showToast(`Fired ${newItems.length} item${newItems.length > 1 ? 's' : ''} to the kitchen for table!`);
     },
     [showToast]
   );

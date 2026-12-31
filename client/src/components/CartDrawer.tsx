@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { formatINR } from '../../services/tastyService';
 import { useAppState, useCartSummary } from '../hooks/useAppHooks';
 import { DishImage } from './DishImage';
 
@@ -34,7 +35,7 @@ export const CartDrawer: React.FC = () => {
       setPromoError('');
       applyPromo(cleaned);
     } else {
-      setPromoError('Invalid code. Try TASTYFIRST ($5 off) or WELCOME10 (10% off).');
+      setPromoError('Invalid code. Try TASTYFIRST (₹200 off) or WELCOME10 (10% off).');
     }
   };
 
@@ -171,7 +172,7 @@ export const CartDrawer: React.FC = () => {
                         </button>
                       </div>
                       <span className="text-sm font-bold text-warm-off-white tabular-nums">
-                        ${(item.price * item.qty).toFixed(2)}
+                        {formatINR(item.price * item.qty)}
                       </span>
                     </div>
                   </div>
@@ -200,7 +201,7 @@ export const CartDrawer: React.FC = () => {
               {promoError && <p className="text-[11px] text-error font-medium">{promoError}</p>}
               {appliedPromo && (
                 <div className="flex items-center justify-between text-xs text-tertiary font-semibold bg-tertiary/15 border border-tertiary/20 px-3 py-1.5 rounded-lg">
-                  <span>Code {appliedPromo} applied (-${discount.toFixed(2)})</span>
+                  <span>Code {appliedPromo} applied (-{formatINR(discount)})</span>
                   <button type="button" onClick={removePromo} className="underline text-[11px] cursor-pointer">
                     Remove
                   </button>
@@ -214,7 +215,7 @@ export const CartDrawer: React.FC = () => {
               <div className="flex justify-between text-warm-stone-muted">
                 <span>Subtotal</span>
                 <span className="font-semibold text-warm-off-white tabular-nums">
-                  ${subtotal.toFixed(2)}
+                  {formatINR(subtotal)}
                 </span>
               </div>
               <div className="flex justify-between text-warm-stone-muted">
@@ -223,20 +224,20 @@ export const CartDrawer: React.FC = () => {
                   {deliveryFee === 0 ? (
                     <span className="text-tertiary font-semibold">Free</span>
                   ) : (
-                    `$${deliveryFee.toFixed(2)}`
+                    formatINR(deliveryFee)
                   )}
                 </span>
               </div>
               <div className="flex justify-between text-warm-stone-muted">
                 <span>Estimated Taxes (7%)</span>
                 <span className="font-semibold text-warm-off-white tabular-nums">
-                  ${taxes.toFixed(2)}
+                  {formatINR(taxes)}
                 </span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-tertiary font-semibold">
                   <span>Promo Discount</span>
-                  <span className="tabular-nums">-${discount.toFixed(2)}</span>
+                  <span className="tabular-nums">-{formatINR(discount)}</span>
                 </div>
               )}
             </div>
@@ -250,7 +251,7 @@ export const CartDrawer: React.FC = () => {
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold text-warm-off-white">Total</span>
                 <span className="font-serif text-xl font-bold text-warm-off-white tabular-nums">
-                  ${total.toFixed(2)}
+                  {formatINR(total)}
                 </span>
               </div>
               <button

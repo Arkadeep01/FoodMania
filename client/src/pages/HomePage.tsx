@@ -10,6 +10,7 @@ import {
   MENU_ITEMS,
   TESTIMONIALS,
 } from '../../../scripts/TastyData';
+import { formatINR } from '../../services/tastyService';
 import { useAppState } from '../hooks/useAppHooks';
 import type { MenuCategory } from '../types';
 
@@ -68,7 +69,7 @@ export const HomePage: React.FC = () => {
   const handleClubSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clubEmail.trim())) {
-      setClubError('Please enter a valid email address to unlock your $10 voucher.');
+      setClubError('Please enter a valid email address to unlock your ₹400 voucher.');
       return;
     }
     setClubError('');
@@ -91,7 +92,7 @@ export const HomePage: React.FC = () => {
                   Live Kitchen Open Now
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className="text-secondary">Free express delivery over $25</span>
+                <span className="text-secondary">Free express delivery over ₹1,000</span>
                 <span aria-hidden="true">·</span>
                 <span>Downtown &amp; Metro 40001</span>
               </div>
@@ -194,7 +195,7 @@ export const HomePage: React.FC = () => {
                   </div>
                   <div className="text-right shrink-0">
                     <span className="text-lg font-bold text-primary block tabular-nums">
-                      $14.99
+                      {formatINR(MENU_ITEMS[0].price)}
                     </span>
                     <button
                       type="button"
@@ -337,11 +338,11 @@ export const HomePage: React.FC = () => {
                   <span className="font-bold">Combo Pack</span>
                 </h3>
                 <p className="text-sm text-on-primary-container/90 mb-6">
-                  2 Signature Mains, 2 Truffle Sides &amp; 4 Craft Sodas at just $39.99 (Save 25%).
+                  2 Signature Mains, 2 Truffle Sides &amp; 4 Craft Sodas at just ₹1,599 (Save 25%).
                 </p>
               </div>
               <div className="flex items-center justify-between relative z-10">
-                <span className="text-xl font-bold text-white tabular-nums">$39.99</span>
+                <span className="text-xl font-bold text-white tabular-nums">₹1,599</span>
                 <button
                   type="button"
                   onClick={() => addToCart(familyCombo)}
@@ -713,7 +714,7 @@ export const HomePage: React.FC = () => {
                   Join the Tasty Gastronomy Club
                 </h3>
                 <p className="text-sm text-warm-stone-muted">
-                  Receive a <strong className="text-primary font-bold">$10 welcoming dining voucher</strong> and access private secret tasting menus.
+                  Receive a <strong className="text-primary font-bold">₹400 welcoming dining voucher</strong> and access private secret tasting menus.
                 </p>
               </div>
             </div>
@@ -737,7 +738,7 @@ export const HomePage: React.FC = () => {
                   type="submit"
                   className="w-full sm:w-auto px-7 py-3 rounded-full bg-warm-off-white text-espresso-canvas text-xs font-semibold hover:bg-warm-stone-muted transition-colors shrink-0 whitespace-nowrap cursor-pointer"
                 >
-                  Unlock $10 Voucher
+                  Unlock ₹400 Voucher
                 </button>
               </div>
               {clubError && <p className="text-xs text-error font-medium px-3">{clubError}</p>}

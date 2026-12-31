@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { BRAND_LOGO_URL } from '../../../scripts/TastyData';
+import { formatINR } from '../../services/tastyService';
 import { useAppState, useAuth, useCartSummary } from '../hooks/useAppHooks';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -9,7 +10,7 @@ const PRIMARY_LINKS = [
   { to: '/menu', label: 'Menu', mobileLabel: 'Menu', icon: 'restaurant_menu', end: false },
   { to: '/book-table', label: 'Book Table', mobileLabel: 'Book', icon: 'table_restaurant', end: false },
   { to: '/track-order', label: 'Track Order', mobileLabel: 'Track', icon: 'local_shipping', end: false },
-  { to: '/table/7', label: 'Table 7', mobileLabel: 'Table 7', icon: 'room_service', end: false },
+  { to: '/table', label: 'table', mobileLabel: 'table', icon: 'room_service', end: false },
 ];
 
 export const Navbar: React.FC = () => {
@@ -77,7 +78,7 @@ export const Navbar: React.FC = () => {
                 )}
               </div>
               <span className="hidden sm:inline text-xs font-semibold text-warm-off-white tabular-nums">
-                ${total.toFixed(2)}
+                {formatINR(total)}
               </span>
             </button>
 

@@ -1,6 +1,13 @@
 import { FLOOR_TABLES, MENU_ITEMS } from '../../scripts/TastyData';
 import type { CartItem, FloorTable, FulfillmentMode, MenuItem } from '../src/types';
 
+export function formatINR(amount: number): string {
+  return `₹${amount.toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
 export function calculateCartSummary(
   items: CartItem[],
   fulfillment: FulfillmentMode,
@@ -8,11 +15,12 @@ export function calculateCartSummary(
 ) {
   const count = items.reduce((sum, item) => sum + item.qty, 0);
   const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const deliveryFee = fulfillment === 'delivery' && items.length > 0 ? (subtotal >= 25 ? 0 : 3.5) : 0;
+  const deliveryFee =
+    fulfillment === 'delivery' && items.length > 0 ? (subtotal >= 1000 ? 0 : 140) : 0;
   const taxes = items.length > 0 ? Number((subtotal * 0.07).toFixed(2)) : 0;
   const discount =
     appliedPromo === 'TASTYFIRST' && items.length > 0
-      ? Math.min(5, subtotal)
+      ? Math.min(200, subtotal)
       : appliedPromo === 'WELCOME10' && items.length > 0
         ? Number((subtotal * 0.1).toFixed(2))
         : 0;
@@ -45,14 +53,14 @@ export function generateCulinaryInsight(query: string) {
   if (q.includes('margin') || q.includes('profit')) {
     return {
       label: 'Margin Intelligence:',
-      body: 'Berry Bliss Craft Soda (88% margin) and Garlic Parmesan Fries (82% margin) lead shift profitability. Bundling them as a $11.00 Happy Hour pairing adds +4.2% net margin.',
+      body: 'Berry Bliss Craft Soda (88% margin) and Garlic Parmesan Fries (82% margin) lead shift profitability. Bundling them as a ₹440.00 Happy Hour pairing adds +4.2% net margin.',
       cta: 'Create Pairing Promo →',
     };
   }
   if (q.includes('sold') || q.includes('best') || q.includes('popular')) {
     return {
       label: 'Menu Velocity Insight:',
-      body: 'Crispy Garlic Parmesan Fries led unit volume (92 orders) while Signature Double Truffle Burger drove $1,221 top-line revenue at a 4.9 guest score.',
+      body: 'Crispy Garlic Parmesan Fries led unit volume (92 orders) while Signature Double Truffle Burger drove ₹48,840 top-line revenue at a 4.9 guest score.',
       cta: 'Pin Fries Upsell →',
     };
   }
