@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { BRAND_LOGO_URL } from '../../../scripts/TastyData';
+import { BRAND_LOGO_URL } from '../../scripts/TastyData';
 import { formatINR } from '../../services/tastyService';
 import { useAppState, useAuth, useCartSummary } from '../hooks/useAppHooks';
 import { ThemeToggle } from './ThemeToggle';

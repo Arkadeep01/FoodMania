@@ -1,4 +1,4 @@
-import type { DineInOrderItem, FloorTable, MenuItem, TrackedOrder } from '../client/src/types';
+import type { DineInOrderItem, FloorTable, MenuItem, TrackedOrder } from '../src/types';
 
 export const BRAND_LOGO_URL =
   'https://lh3.googleusercontent.com/aida/ALJJyrAD9ulioJHSTtPKxjxva53ruvfzENgyXFgs1zKYVUFLGkvDTY2wBA5HjgAnzKUWRKfkGRTuCEOyaXuqgFZHjRm601cIT9LWb6UPhyqy3Eo1Flhq3Q-rss921OJe5ODxKdUO1mmsB2QccHFFlGJfumKU_hmW1uGioronDmXY5iEkWgQtEynclIHpTsiS_6xfS5n6TlsiokSI186OLFPcrvJCJeoDlncAA8YG8Fmm8AF2';

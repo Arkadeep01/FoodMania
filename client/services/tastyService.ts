@@ -1,4 +1,4 @@
-import { FLOOR_TABLES, MENU_ITEMS } from '../../scripts/TastyData';
+import { FLOOR_TABLES, MENU_ITEMS } from '../scripts/TastyData';
 import type { CartItem, FloorTable, FulfillmentMode, MenuItem } from '../src/types';
 
 export function formatINR(amount: number): string {

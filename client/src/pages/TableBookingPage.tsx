@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DishImage } from '../components/DishImage';
-import { FLOOR_TABLES } from '../../../scripts/TastyData';
+import { FLOOR_TABLES } from '../../scripts/TastyData';
 import { useAppState } from '../hooks/useAppHooks';
 import { validateReservationInput } from '../../services/tastyService';
 import type { FloorTable, Reservation, TableZone } from '../types';

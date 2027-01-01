@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { DishImage } from '../components/DishImage';
 import { EmptyStateCard } from '../components/StateFeedback';
-import { COURIER_AVATAR_IMAGE, TRACKING_MAP_IMAGE } from '../../../scripts/TastyData';
+import { COURIER_AVATAR_IMAGE, TRACKING_MAP_IMAGE } from '../../scripts/TastyData';
 import { useAppState } from '../hooks/useAppHooks';
 
 const STAGES = [

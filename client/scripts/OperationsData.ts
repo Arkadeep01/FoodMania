@@ -5,7 +5,7 @@ import type {
   KdsTicket,
   PortalStreamOrder,
   PortalTimeRange,
-} from '../client/src/types';
+} from '../src/types';
 
 export const HOURLY_TRAJECTORY_DATA: Record<PortalTimeRange, HourlyPoint[]> = {
   today: [

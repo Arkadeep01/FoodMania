@@ -10,12 +10,12 @@ import {
   INITIAL_HELD_TICKETS,
   INITIAL_KDS_TICKETS,
   INITIAL_STREAM_ORDERS,
-} from '../../../scripts/operationsData';
+} from '../../scripts/OperationsData';
 import {
   INITIAL_TABLE7_ITEMS,
   INITIAL_TRACKED_ORDER,
   MENU_ITEMS,
-} from '../../../scripts/TastyData';
+} from '../../scripts/TastyData';
 import type {
   CartItem,
   DineInOrderItem,

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { DishImage } from '../components/DishImage';
 import { EmptyStateCard } from '../components/StateFeedback';
-import { MENU_ITEMS } from '../../../scripts/TastyData';
+import { MENU_ITEMS } from '../../scripts/TastyData';
 import { useAppState } from '../hooks/useAppHooks';
 import type { MenuItem } from '../types';
 

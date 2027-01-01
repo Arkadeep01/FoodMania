@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BRAND_LOGO_URL } from '../../../scripts/TastyData';
+import { BRAND_LOGO_URL } from '../../scripts/TastyData';
 import { useAppState } from '../hooks/useAppHooks';
 
 export const Footer: React.FC = () => {

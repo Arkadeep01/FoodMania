@@ -9,7 +9,7 @@ import {
   HERO_BURGER_IMAGE,
   MENU_ITEMS,
   TESTIMONIALS,
-} from '../../../scripts/TastyData';
+} from '../../scripts/TastyData';
 import { formatINR } from '../../services/tastyService';
 import { useAppState } from '../hooks/useAppHooks';
 import type { MenuCategory } from '../types';
